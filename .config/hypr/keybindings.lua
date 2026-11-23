@@ -15,10 +15,6 @@ local browser = "firefox"
 
 local scripts = "${XDG_CONFIG_HOME:-$HOME/.config}/hypr/scripts"
 
--- $scrPath was never defined in the old .conf; it was left for the shell to
--- expand from the environment. Kept as-is. If it should be a fixed path, set it here.
-local scrPath = "$scrPath"
-
 local function exec(cmd) return hl.dsp.exec_cmd(cmd) end
 
 -- Rofi is toggled on/off if you repeat the key presses
@@ -34,7 +30,7 @@ local REPEAT     = { repeating = true }
 
 -- Window/Session actions
 hl.bind(mainMod .. " + Q",         hl.dsp.window.close())                                -- kill the window on focus
-hl.bind("ALT + F4",                exec(scrPath .. "/dontkillsteam.sh"))                 -- kill the window on focus
+hl.bind("ALT + F4",                exec(scripts .. "/dontkillsteam.sh"))                 -- kill the window on focus
 hl.bind(mainMod .. " + Delete",    hl.dsp.exit())                                        -- kill hyprland session
 hl.bind(mainMod .. " + W",         hl.dsp.window.float({ action = "toggle" }))           -- toggle floating
 hl.bind(mainMod .. " + G",         hl.dsp.group.toggle())                                -- toggle group (tab mode)
@@ -59,27 +55,27 @@ hl.bind(mainMod .. " + Tab", rofi("window"))      -- switch between desktop appl
 hl.bind(mainMod .. " + R",   rofi("filebrowser")) -- browse system files
 
 -- Audio control
-hl.bind("F10",                  exec(scrPath .. "/volumecontrol.sh -o m"), LOCKED)     -- toggle audio mute
-hl.bind("F11",                  exec(scrPath .. "/volumecontrol.sh -o d"), LOCKED_REP) -- decrease volume
-hl.bind("F12",                  exec(scrPath .. "/volumecontrol.sh -o i"), LOCKED_REP) -- increase volume
-hl.bind("XF86AudioMute",        exec(scrPath .. "/volumecontrol.sh -o m"), LOCKED)     -- toggle audio mute
-hl.bind("XF86AudioMicMute",     exec(scrPath .. "/volumecontrol.sh -i m"), LOCKED)     -- toggle microphone mute
-hl.bind("XF86AudioLowerVolume", exec(scrPath .. "/volumecontrol.sh -o d"), LOCKED_REP) -- decrease volume
-hl.bind("XF86AudioRaiseVolume", exec(scrPath .. "/volumecontrol.sh -o i"), LOCKED_REP) -- increase volume
+hl.bind("F10",                  exec(scripts .. "/volumecontrol.sh -o m"), LOCKED)     -- toggle audio mute
+hl.bind("F11",                  exec(scripts .. "/volumecontrol.sh -o d"), LOCKED_REP) -- decrease volume
+hl.bind("F12",                  exec(scripts .. "/volumecontrol.sh -o i"), LOCKED_REP) -- increase volume
+hl.bind("XF86AudioMute",        exec(scripts .. "/volumecontrol.sh -o m"), LOCKED)     -- toggle audio mute
+hl.bind("XF86AudioMicMute",     exec(scripts .. "/volumecontrol.sh -i m"), LOCKED)     -- toggle microphone mute
+hl.bind("XF86AudioLowerVolume", exec(scripts .. "/volumecontrol.sh -o d"), LOCKED_REP) -- decrease volume
+hl.bind("XF86AudioRaiseVolume", exec(scripts .. "/volumecontrol.sh -o i"), LOCKED_REP) -- increase volume
 hl.bind("XF86AudioPlay",        exec("playerctl play-pause"),              LOCKED)
 hl.bind("XF86AudioPause",       exec("playerctl play-pause"),              LOCKED)
 hl.bind("XF86AudioNext",        exec("playerctl next"),                    LOCKED)
 hl.bind("XF86AudioPrev",        exec("playerctl previous"),                LOCKED)
 
 -- Brightness control
-hl.bind("XF86MonBrightnessUp",   exec(scrPath .. "/brightnesscontrol.sh i"), LOCKED_REP) -- increase brightness
-hl.bind("XF86MonBrightnessDown", exec(scrPath .. "/brightnesscontrol.sh d"), LOCKED_REP) -- decrease brightness
+hl.bind("XF86MonBrightnessUp",   exec(scripts .. "/brightnesscontrol.sh i"), LOCKED_REP) -- increase brightness
+hl.bind("XF86MonBrightnessDown", exec(scripts .. "/brightnesscontrol.sh d"), LOCKED_REP) -- decrease brightness
 
 -- Screenshot/Screencapture
 hl.bind(mainMod .. " + P",          exec("~/dotfiles/.config/hypr/scripts/satty_screenshot.sh s")) -- drag to snip an area / click on a window to print it
-hl.bind(mainMod .. " + CTRL + P",   exec(scrPath .. "/screenshot.sh sf")) -- frozen screen, drag to snip an area / click on a window to print it
-hl.bind(mainMod .. " + ALT + P",    exec(scrPath .. "/screenshot.sh m"))  -- print focused monitor
-hl.bind("Print",                    exec(scrPath .. "/screenshot.sh p"))  -- print all monitor outputs
+hl.bind(mainMod .. " + CTRL + P",   exec(scripts .. "/screenshot.sh sf")) -- frozen screen, drag to snip an area / click on a window to print it
+hl.bind(mainMod .. " + ALT + P",    exec(scripts .. "/screenshot.sh m"))  -- print focused monitor
+hl.bind("Print",                    exec(scripts .. "/screenshot.sh p"))  -- print all monitor outputs
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))

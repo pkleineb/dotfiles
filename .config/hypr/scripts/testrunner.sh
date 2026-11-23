@@ -49,7 +49,7 @@ do
         sleep 0.7
         pkill -x rofi
 
-        # wlogout
+        # wleave
         if [ $wlogcn -eq 1 ] ; then
             wlogcn=2
         else
@@ -57,7 +57,7 @@ do
         fi
         $ScrDir/logoutlaunch.sh $wlogcn &> /dev/null &
         sleep 0.7
-        pkill -x wlogout
+        pkill -x wleave
 
         # waybar
         $ScrDir/wbarconfgen.sh n &> /dev/null

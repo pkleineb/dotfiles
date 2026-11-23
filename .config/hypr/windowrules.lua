@@ -87,7 +87,7 @@ hl.window_rule({
 
 -- satty (screenshot annotation)
 hl.window_rule({
-    match  = { class = "^(com.gabm.satty)$" },
+    match  = { class = "^(satty)$" },
     float  = true,
     center = true,
 })

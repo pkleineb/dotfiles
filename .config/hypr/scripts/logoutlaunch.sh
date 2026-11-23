@@ -1,49 +1,64 @@
 #!/usr/bin/env sh
 
-# Check if wlogout is already running
-if pgrep -x "wlogout" > /dev/null
-then
-    pkill -x "wlogout"
+# toggle
+if pgrep -x wleave > /dev/null; then
+    pkill -x wleave
     exit 0
 fi
 
-# set file variables
-ScrDir=`dirname "$(realpath "$0")"`
-source $ScrDir/globalcontrol.sh
-wLayout="${XDG_CONFIG_HOME:-$HOME/.config}/wlogout/layout"
-wlTmplt="${XDG_CONFIG_HOME:-$HOME/.config}/wlogout/style.css"
+confDir="${XDG_CONFIG_HOME:-$HOME/.config}"
+layout_template="$confDir/wleave/layout"
+style_template="$confDir/wleave/style.css"
 
-# detect monitor res
-x_mon=$(hyprctl -j monitors | jq '.[] | select(.focused==true) | .width')
-y_mon=$(hyprctl -j monitors | jq '.[] | select(.focused==true) | .height')
-hypr_scale=$(hyprctl -j monitors | jq '.[] | select (.focused == true) | .scale' | sed 's/\.//')
+# focused monitor: height and scale
+x_mon=$(hyprctl -j monitors | jq '.[] | select(.focused) | .width')
+y_mon=$(hyprctl -j monitors | jq '.[] | select(.focused) | .height')
+hypr_scale=$(hyprctl -j monitors | jq '.[] | select(.focused) | .scale')
 
-
-# scale config layout and style
 wlColms=6
-export mgn=$(( y_mon * 28 / hypr_scale ))
-export hvr=$(( y_mon * 23 / hypr_scale ))
+lw=$(awk -v w="$x_mon" -v s="$hypr_scale" 'BEGIN{printf "%d", w/s}')
+lh=$(awk -v h="$y_mon" -v s="$hypr_scale" 'BEGIN{printf "%d", h/s}')
 
-# scale font size
-export fntSize=$(( y_mon * 2 / 100 ))
+echo "$lw"
+echo "$lh"
 
-# detect gtk system theme
-export BtnCol=`[ "$gtkMode" == "dark" ] && ( echo "white" ) || ( echo "black" )`
-export WindBg=`[ "$gtkMode" == "dark" ] && ( echo "rgba(0,0,0,0.5)" ) || ( echo "rgba(255,255,255,0.5)" )`
+# button = 20% of screen height, gap = 2%
+#
+btn=$(( lh * 20 / 100 ))
+export gap=$(( lh * 2 / 100 ))
+export mgnV=$(( (lh - 2*btn - gap) / 2 ))
+export mgnH=$(( (lw - 3*btn - 2*gap) / 2 ))
+export iconSize=$(( btn * 40 / 100 ))
+export iconSizeFocus=$(( btn * 45 / 100 ))
+export iconSizeHover=$(( btn * 50 / 100 ))
+export fntSize=$(( lh * 2 / 100 ))
 
-if [ "$EnableWallDcol" -eq 1 ] ; then
-    export wbarTheme="Wall-Dcol"
+# gtk light/dark
+if gsettings get org.gnome.desktop.interface color-scheme 2>/dev/null | grep -q dark; then
+    gtkMode=dark
 else
-    export wbarTheme="${gtkTheme}"
+    gtkMode=light
 fi
+case "$gtkMode" in
+    dark) export BtnCol="white"; export WindBg="rgba(0,0,0,1)" ;;
+    *)    export BtnCol="black"; export WindBg="rgba(255,255,255,1)" ;;
+esac
 
-# eval hypr border radius
+export wbarTheme="theme"
+
+# border radius
+hypr_border=$(hyprctl -j getoption decoration:rounding | jq '.int')
+hypr_border=${hypr_border:-0}
 export active_rad=$(( hypr_border * 5 ))
 export button_rad=$(( hypr_border * 8 ))
 
-# eval config files
-wlStyle=`envsubst < $wlTmplt`
+# render template to a real file, quoted everywhere
+style=$(mktemp --suffix=.css)
+trap 'rm -f "$style"' EXIT
+envsubst < "$style_template" > "$style"
 
-# launch wlogout
-wlogout -b $wlColms -c 0 -r 0 -m 0 --layout $wLayout --css <(echo "$wlStyle") --protocol layer-shell
+layout=$(mktemp --suffix=.css)
+trap 'rm -f "$layout"' EXIT
+envsubst < "$layout_template" > "$layout"
 
+wleave -l "$layout" -C "$style"
