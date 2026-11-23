@@ -1,0 +1,29 @@
+@import url("file://${HOME}/.config/waybar/themes/${wbarTheme}.css");
+
+* {
+    background-image: none;
+    font-size: ${fntSize}px;
+}
+
+window {
+    background-color: ${WindBg};
+}
+
+button {
+    color: ${BtnCol};
+    background-color: @main-bg;
+    outline-style: none;
+    border: none;
+    border-radius: ${button_rad}px;
+    box-shadow: none;
+    text-shadow: none;
+    transition: all 0.3s cubic-bezier(.55, 0.0, .28, 1.682);
+}
+
+button:focus svg {
+    font-size: ${iconSizeFocus}px;
+}
+
+button:hover {
+    font-size: ${iconSizeHover}px;
+}

@@ -1,0 +1,59 @@
+{
+    "buttons-per-row": "3",
+    "margin-top": ${mgnV},
+    "margin-bottom": ${mgnV},
+    "margin-left": ${mgnH},
+    "margin-right": ${mgnH},
+    "column-spacing": ${gap},
+    "row-spacing": ${gap},
+    "delay-command-ms": 100,
+    "close-on-lost-focus": true,
+    "show-keybinds": true,
+    "button-defaults": {
+        "keybind-label": "%S"
+    },
+    "buttons": [
+        {
+            "label": "lock",
+            "action": "swaylock",
+            "text": "Lock",
+            "keybind": "l",
+            "icon": "${HOME}/.config/wleave/icons/lock.png"
+        },
+        {
+            "label": "logout",
+            "action": "hyprctl dispatch exit 0",
+            "text": "Logout",
+            "keybind": "e",
+            "icon": "${HOME}/.config/wleave/icons/logout.png"
+        },
+        {
+            "label": "suspend",
+            "action": "swaylock -f && systemctl suspend",
+            "text": "Suspend",
+            "keybind": "u",
+            "icon": "${HOME}/.config/wleave/icons/suspend.png"
+        },
+        {
+            "label": "shutdown",
+            "action": "systemctl poweroff",
+            "text": "Shutdown",
+            "keybind": "s",
+            "icon": "${HOME}/.config/wleave/icons/shutdown.png"
+        },
+        {
+            "label": "hibernate",
+            "action": "systemctl hibernate",
+            "text": "Hibernate",
+            "keybind": "h",
+            "icon": "${HOME}/.config/wleave/icons/hibernate.png"
+        },
+        {
+            "label": "reboot",
+            "action": "systemctl reboot",
+            "text": "Reboot",
+            "keybind": "r",
+            "icon": "${HOME}/.config/wleave/icons/reboot.png"
+        }
+    ]
+}

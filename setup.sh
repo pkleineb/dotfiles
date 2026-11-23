@@ -55,7 +55,7 @@ makepkg -si
 
 echo "Installing yay packages..."
 yay_packages=(
-    wlogout
+    wleave
 )
 yay -S "{yay_packages[@]}"
 
