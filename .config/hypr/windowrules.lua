@@ -91,3 +91,10 @@ hl.window_rule({
     float  = true,
     center = true,
 })
+
+hl.window_rule({
+    match  = { class = "org.pulseaudio.pavucontrol" },
+    float  = true,
+    center = true,
+    size   = "(monitor_w*0.5) (monitor_h*0.5)",
+})
