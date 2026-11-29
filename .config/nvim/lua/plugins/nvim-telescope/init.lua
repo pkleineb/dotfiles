@@ -22,12 +22,14 @@ return {
                 find_files = {
                     mappings = {
                         i = {
-                            ["<S-tab>"] = "move_selection_next",
-                            ["<tab>"] = "move_selection_previous",
+                            ["<S-tab>"] = "move_selection_previous",
+                            ["<tab>"] = "move_selection_next",
+                            ["<C-space>"] = "toggle_selection",
                         },
                         n = {
-                            ["<S-tab>"] = "move_selection_next",
-                            ["<tab>"] = "move_selection_previous",
+                            ["<S-tab>"] = "move_selection_previous",
+                            ["<tab>"] = "move_selection_next",
+                            ["<C-space>"] = "toggle_selection",
                         },
                     },
                     hidden = true,
@@ -37,12 +39,14 @@ return {
                 buffers = {
                     mappings = {
                         i = {
-                            ["<S-tab>"] = "move_selection_next",
-                            ["<tab>"] = "move_selection_previous",
+                            ["<S-tab>"] = "move_selection_previous",
+                            ["<tab>"] = "move_selection_next",
+                            ["<C-space>"] = "toggle_selection",
                         },
                         n = {
-                            ["<S-tab>"] = "move_selection_next",
-                            ["<tab>"] = "move_selection_previous",
+                            ["<S-tab>"] = "move_selection_previous",
+                            ["<tab>"] = "move_selection_next",
+                            ["<C-space>"] = "toggle_selection",
                         },
                     },
                     hidden = true,
@@ -65,12 +69,14 @@ return {
 
                     mappings = {
                         i = {
-                            ["<tab>"] = "move_selection_next",
                             ["<S-tab>"] = "move_selection_previous",
+                            ["<tab>"] = "move_selection_next",
+                            ["<C-space>"] = "toggle_selection",
                         },
                         n = {
-                            ["<tab>"] = "move_selection_next",
                             ["<S-tab>"] = "move_selection_previous",
+                            ["<tab>"] = "move_selection_next",
+                            ["<C-space>"] = "toggle_selection",
                         },
                     },
 
@@ -81,12 +87,14 @@ return {
                 live_grep_args = {
                     mappings = {
                         i = {
-                            ["<S-tab>"] = "move_selection_next",
-                            ["<tab>"] = "move_selection_previous",
+                            ["<S-tab>"] = "move_selection_previous",
+                            ["<tab>"] = "move_selection_next",
+                            ["<C-space>"] = "toggle_selection",
                         },
                         n = {
-                            ["<S-tab>"] = "move_selection_next",
-                            ["<tab>"] = "move_selection_previous",
+                            ["<S-tab>"] = "move_selection_previous",
+                            ["<tab>"] = "move_selection_next",
+                            ["<C-space>"] = "toggle_selection",
                         },
                     },
                     hidden = true,
