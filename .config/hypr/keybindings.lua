@@ -72,10 +72,8 @@ hl.bind("XF86MonBrightnessUp",   exec(scripts .. "/brightnesscontrol.sh i"), LOC
 hl.bind("XF86MonBrightnessDown", exec(scripts .. "/brightnesscontrol.sh d"), LOCKED_REP) -- decrease brightness
 
 -- Screenshot/Screencapture
-hl.bind(mainMod .. " + P",          exec("~/dotfiles/.config/hypr/scripts/satty_screenshot.sh s")) -- drag to snip an area / click on a window to print it
-hl.bind(mainMod .. " + CTRL + P",   exec(scripts .. "/screenshot.sh sf")) -- frozen screen, drag to snip an area / click on a window to print it
-hl.bind(mainMod .. " + ALT + P",    exec(scripts .. "/screenshot.sh m"))  -- print focused monitor
-hl.bind("Print",                    exec(scripts .. "/screenshot.sh p"))  -- print all monitor outputs
+hl.bind(mainMod .. " + P",          exec(scripts .. "/screenshot.sh p")) -- drag to snip an area / click on a window to print it
+hl.bind(mainMod .. " + CTRL + P",   exec(scripts .. "/screenshot.sh f")) -- frozen screen, drag to snip an area / click on a window to print it
 
 -- Move focus with mainMod + arrow keys
 hl.bind(mainMod .. " + left",  hl.dsp.focus({ direction = "left" }))
