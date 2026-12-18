@@ -31,14 +31,14 @@ essential_packages=(
 
     # terminal utilities
     atuin
-    saty
     starship
     zsh
     eza
     zoxide
     btop
-    slurp
     grim
+    slurp
+    satty
 
     # AUR helper
     git
@@ -56,6 +56,7 @@ makepkg -si
 echo "Installing yay packages..."
 yay_packages=(
     wleave
+    wayfreeze
 )
 yay -S "{yay_packages[@]}"
 
