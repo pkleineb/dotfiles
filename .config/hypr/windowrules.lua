@@ -98,3 +98,31 @@ hl.window_rule({
     center = true,
     size   = "(monitor_w*0.5) (monitor_h*0.5)",
 })
+
+local function is_bitwarden(window)
+    return window ~= nil and window.title ~= nil and window.title:find("Bitwarden") ~= nil
+end
+
+local function make_floating_window(window)
+    local monitor = hl.get_active_monitor();
+    hl.dispatch(hl.dsp.window.float({ window = window, action = "set" }))
+    hl.dispatch(hl.dsp.window.center({ window = window }))
+    hl.dispatch(hl.dsp.window.fullscreen_state({ window = window, action = "set", internal = "0", client = "0" }))
+    hl.dispatch(hl.dsp.window.fullscreen({ window = window, action = "unset" }))
+    hl.dispatch(hl.dsp.window.resize({ window = window, x = monitor.width * 0.5, y = monitor.height * 0.5 }))
+end
+
+hl.on("window.title", function(window)
+    if is_bitwarden(window) then make_floating_window(window) end
+end)
+
+hl.on("window.fullscreen", function(window)
+    if not is_bitwarden(window) then return end
+
+    if window.fullscreen then
+        hl.dispatch(hl.dsp.window.fullscreen_state({
+            window = window, action = "set", internal = "0", client = "0",
+        }))
+        make_floating_window(window)
+    end
+end)
