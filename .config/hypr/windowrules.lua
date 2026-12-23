@@ -126,3 +126,18 @@ hl.on("window.fullscreen", function(window)
         make_floating_window(window)
     end
 end)
+
+hl.window_rule({
+    match = { class = "^Zotero$", title = "^Citation Dialog$" },
+    suppress_event = "fullscreen maximize fullscreenoutput",
+    fullscreen_state = "0 0",
+    float = true,
+    center = true,
+    size   = "(monitor_w*0.25) (monitor_h*0.4)",
+})
+
+hl.window_rule({
+    match = { class = "^kitty$" },
+    suppress_event = "fullscreen maximize fullscreenoutput",
+    fullscreen_state = "0 0",
+})
